@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Air Draw</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Air Draw</h1>
+  <p>☝️ One finger draws · ✌️ Two fingers move · 🖐️ Hold an open hand to clear</p>
+  <div id="stage">
+    <video id="video" playsinline muted></video>
+    <canvas id="art"></canvas>
+    <canvas id="cursor"></canvas>
+  </div>
+  <p id="status" role="status">Press Start and allow the camera.</p>
+  <div class="row">
+    <button id="start" type="button">Start camera</button>
+    <button class="colour" type="button" data-colour="#22d3ee" style="background:#22d3ee" aria-label="Cyan"></button>
+    <button class="colour" type="button" data-colour="#f472b6" style="background:#f472b6" aria-label="Pink"></button>
+    <button class="colour" type="button" data-colour="#a3e635" style="background:#a3e635" aria-label="Green"></button>
+    <button id="clear" type="button">Clear</button>
+    <button id="save" type="button">Save drawing</button>
+  </div>
+  <p><small>Your camera video is processed in your browser and is not uploaded by this app.</small></p>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
