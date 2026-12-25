@@ -2,33 +2,79 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Air Draw</title>
+<meta name="description" content="Draw in the air with your finger. Air Draw uses your camera and hand tracking, all inside your browser.">
+<meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=DM+Sans:wght@300;400;500;600&family=Share+Tech+Mono&display=swap">
-<meta name="theme-color" content="#070816">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="home" href="https://sloth-zip.github.io/">&larr; Portfolio</a>
+<nav class="nav" aria-label="Site">
+  <a class="back" href="https://sloth-zip.github.io/">&lsaquo; Portfolio</a>
+  <span class="nav-title">Air Draw</span>
+  <span class="nav-spacer" aria-hidden="true"></span>
+</nav>
+
 <main>
-  <h1>Air Draw</h1>
-  <p>☝️ One finger draws · ✌️ Two fingers move · 🖐️ Hold an open hand to clear</p>
-  <div id="stage">
-    <video id="video" playsinline muted></video>
-    <canvas id="art"></canvas>
-    <canvas id="cursor"></canvas>
-  </div>
-  <p id="status" role="status">Press Start and allow the camera.</p>
-  <div class="row">
-    <button id="start" type="button">Start camera</button>
-    <button class="colour" type="button" data-colour="#22d3ee" style="background:#22d3ee" aria-label="Cyan"></button>
-    <button class="colour" type="button" data-colour="#f472b6" style="background:#f472b6" aria-label="Pink"></button>
-    <button class="colour" type="button" data-colour="#a3e635" style="background:#a3e635" aria-label="Green"></button>
-    <button id="clear" type="button">Clear</button>
-    <button id="save" type="button">Save drawing</button>
-  </div>
-  <p><small>Your camera video is processed in your browser and is not uploaded by this app.</small></p>
+  <header class="hero">
+    <p class="eyebrow">Air Draw</p>
+    <h1>Draw with your hands.</h1>
+    <p class="lede">No pen. No touch screen. Point a finger at your camera and draw in the air.</p>
+    <div class="cta">
+      <button id="start" class="primary" type="button">Start camera</button>
+    </div>
+  </header>
+
+  <section class="stage-wrap" aria-label="Drawing area">
+    <div id="stage">
+      <video id="video" playsinline muted></video>
+      <canvas id="art"></canvas>
+      <canvas id="cursor"></canvas>
+      <div id="intro" class="intro">
+        <ul class="guide">
+          <li>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><rect class="up" x="8" y="6" width="7" height="24" rx="3.5"/><rect x="17" y="22" width="7" height="10" rx="3.5"/><rect x="26" y="22" width="7" height="10" rx="3.5"/><rect x="35" y="22" width="7" height="10" rx="3.5"/><rect class="palm" x="6" y="28" width="38" height="15" rx="7.5"/></svg>
+            <b>One finger</b><span>Draw</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><rect class="up" x="8" y="6" width="7" height="24" rx="3.5"/><rect class="up" x="17" y="3" width="7" height="27" rx="3.5"/><rect x="26" y="22" width="7" height="10" rx="3.5"/><rect x="35" y="22" width="7" height="10" rx="3.5"/><rect class="palm" x="6" y="28" width="38" height="15" rx="7.5"/></svg>
+            <b>Two fingers</b><span>Move without drawing</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><rect class="up" x="8" y="6" width="7" height="24" rx="3.5"/><rect class="up" x="17" y="3" width="7" height="27" rx="3.5"/><rect class="up" x="26" y="5" width="7" height="25" rx="3.5"/><rect class="up" x="35" y="9" width="7" height="21" rx="3.5"/><rect class="palm" x="6" y="28" width="38" height="15" rx="7.5"/></svg>
+            <b>Open hand</b><span>Hold for a second to clear</span>
+          </li>
+        </ul>
+      </div>
+      <div id="pill" class="pill" data-state="off"><span class="dot" aria-hidden="true"></span><span id="status" role="status">Press Start and allow the camera.</span></div>
+    </div>
+  </section>
+
+  <section class="toolbar" aria-label="Drawing tools">
+    <div class="group" role="group" aria-label="Colour">
+      <button class="colour" type="button" data-colour="#f5f5f7" aria-label="White"></button>
+      <button class="colour" type="button" data-colour="#64d2ff" aria-label="Sky blue"></button>
+      <button class="colour" type="button" data-colour="#ff6482" aria-label="Pink"></button>
+      <button class="colour" type="button" data-colour="#30d158" aria-label="Green"></button>
+      <button class="colour" type="button" data-colour="#ffd60a" aria-label="Yellow"></button>
+      <button class="colour" type="button" data-colour="#bf5af2" aria-label="Purple"></button>
+    </div>
+    <div class="seg" role="group" aria-label="Brush size">
+      <button class="size" type="button" data-size="4">Fine</button>
+      <button class="size" type="button" data-size="8">Medium</button>
+      <button class="size" type="button" data-size="16">Bold</button>
+    </div>
+    <div class="group">
+      <button id="view" type="button" aria-pressed="true">Camera</button>
+      <button id="undo" type="button" disabled>Undo</button>
+      <button id="clear" type="button">Clear</button>
+      <button id="save" type="button">Save</button>
+    </div>
+  </section>
+
+  <p class="privacy">Your camera video is processed in your browser and is not uploaded by this app.</p>
 </main>
 <script type="module" src="app.js"></script>
 </body>
