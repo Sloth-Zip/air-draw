@@ -8,6 +8,8 @@ Draw on screen by moving your finger in front of your webcam.
 
 **[Try it live](https://sloth-zip.github.io/air-draw/)**
 
+[![Preview of Air Draw](https://sloth-zip.github.io/previews/air-draw.jpg)](https://sloth-zip.github.io/air-draw/)
+
 ## Gestures
 | Gesture | Action |
 |---|---|
