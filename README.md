@@ -10,6 +10,12 @@ Draw on screen by moving your finger in front of your webcam.
 
 [![Preview of Air Draw](https://sloth-zip.github.io/previews/air-draw.jpg)](https://sloth-zip.github.io/air-draw/)
 
+## Features
+- One finger draws, two fingers move, an open hand clears
+- Smooth lines that stay together through a brief misread
+- Six colours, three brush sizes, undo and save
+- Hand tracking runs in your browser, on the graphics chip when it can
+
 ## Gestures
 | Gesture | Action |
 |---|---|
