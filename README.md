@@ -36,3 +36,7 @@ Then open `http://localhost:8000`.
 
 ## Built with
 HTML, CSS, JavaScript and MediaPipe.
+
+## Themes
+
+Midnight or deep emerald, from the dots at the top of the page. Tap empty space for a splash.
